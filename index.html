@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compass Watch</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #222;
+      color: white;
+    }
+    .box {
+      margin-top: 100px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>🧭 Compass Direction Watch</h2>
+
+    <input type="number" id="degree" placeholder="Enter degree (0-360)">
+    <br>
+    <button onclick="findDirection()">Find Direction</button>
+
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    function findDirection() {
+      let d = document.getElementById("degree").value;
+      let dir = "";
+
+      if (d >= 0 && d < 45) dir = "North";
+      else if (d < 90) dir = "North-East";
+      else if (d < 135) dir = "East";
+      else if (d < 180) dir = "South-East";
+      else if (d < 225) dir = "South";
+      else if (d < 270) dir = "South-West";
+      else if (d < 315) dir = "West";
+      else if (d <= 360) dir = "North-West";
+      else dir = "Invalid";
+
+      document.getElementById("result").innerHTML =
+        "Direction: " + dir;
+    }
+  </script>
+</body>
+</html>
